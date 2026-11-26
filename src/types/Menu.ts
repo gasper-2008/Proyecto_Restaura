@@ -1,3 +1,6 @@
+import type { ApiResponse } from "./Api";
+
+
 export interface MenuItem {
   id: number;
   nombre: string;
@@ -7,7 +10,4 @@ export interface MenuItem {
   categoria: string;
 }
 
-export interface RespuestaMenu {
-  success: boolean;
-  data: MenuItem[];
-}
+export type RespuestaMenu = ApiResponse<MenuItem[]>;

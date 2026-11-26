@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
 import { FaFacebookF, FaGoogle, FaLinkedinIn } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa6";
 import { PageHeader } from "../components/PageHeader";
-import { chefsService } from "../services/chefs.service";
-import type { Chef } from "../types/Chef";
+import { useChefs } from "../hooks/useChefs";
 import chef1 from "../assets/chef1.jpg";
 import chef2 from "../assets/chef2.jpg";
 import chef3 from "../assets/chef3.jpg";
@@ -11,28 +9,9 @@ import chef3 from "../assets/chef3.jpg";
 const IMAGENES_RESPALDO = [chef1, chef2, chef3];
 
 export const ChefsPage = () => {
-  const [chefs, setChefs] = useState<Chef[]>([]);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { chefs, cargando, error, refetch } = useChefs();
 
-  useEffect(() => {
-    const cargarChefs = async () => {
-      try {
-        setCargando(true);
-        const lista = await chefsService.obtenerTodos();
-        setChefs(lista);
-        setError(null);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Error al cargar chefs");
-      } finally {
-        setCargando(false);
-      }
-    };
-
-    cargarChefs();
-  }, []);
-
-  const resolverImagen = (ruta: string, index: number) => {
+  const resolverImagen = (ruta: string | undefined, index: number) => {
     if (!ruta) return IMAGENES_RESPALDO[index % IMAGENES_RESPALDO.length];
     if (ruta.startsWith("http://") || ruta.startsWith("https://")) return ruta;
     return ruta.startsWith("/") ? ruta : `/${ruta}`;
@@ -60,9 +39,16 @@ export const ChefsPage = () => {
           )}
 
           {error && (
-            <p className="text-center text-red-600 font-sans py-12">
-              {error}
-            </p>
+            <div className="text-center font-sans py-12">
+              <p className="text-red-600 mb-3">{error}</p>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#222222] text-white hover:bg-[#91a042] transition-colors cursor-pointer"
+              >
+                Reintentar
+              </button>
+            </div>
           )}
 
           {!cargando && !error && (

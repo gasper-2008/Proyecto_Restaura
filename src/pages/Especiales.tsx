@@ -1,51 +1,19 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
-import { especialesService } from "../services/especiales.service";
-import type { CategoriaEspecial, EspecialDetalle } from "../types/Especial";
+import {
+  useCategoriasEspeciales,
+  useEspeciales,
+} from "../hooks/useEspeciales";
 import banner2 from "../assets/banner2.jpg";
 
 export const Especiales = () => {
-  const [categorias, setCategorias] = useState<CategoriaEspecial[]>([]);
-  const [especiales, setEspeciales] = useState<EspecialDetalle[]>([]);
   const [categoriaActiva, setCategoriaActiva] = useState<number | null>(null);
-  const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const cargarCategorias = async () => {
-      try {
-        const lista = await especialesService.obtenerCategorias();
-        setCategorias(lista);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Error al cargar categorías"
-        );
-      }
-    };
+  const { categorias } = useCategoriasEspeciales();
+  const { especiales, cargando, error, refetch } =
+    useEspeciales(categoriaActiva);
 
-    cargarCategorias();
-  }, []);
-
-  useEffect(() => {
-    const cargarEspeciales = async () => {
-      try {
-        setCargando(true);
-        const lista = await especialesService.obtenerEspeciales(categoriaActiva);
-        setEspeciales(lista);
-        setError(null);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Error al cargar especiales"
-        );
-      } finally {
-        setCargando(false);
-      }
-    };
-
-    cargarEspeciales();
-  }, [categoriaActiva]);
-
-  const resolverImagen = (ruta: string) => {
+  const resolverImagen = (ruta: string | undefined) => {
     if (!ruta) return banner2;
     if (ruta.startsWith("http://") || ruta.startsWith("https://")) return ruta;
     return ruta.startsWith("/") ? ruta : `/${ruta}`;
@@ -102,9 +70,16 @@ export const Especiales = () => {
           )}
 
           {error && (
-            <p className="text-center text-red-600 font-sans py-12">
-              {error}
-            </p>
+            <div className="text-center font-sans py-12">
+              <p className="text-red-600 mb-3">{error}</p>
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-[#222222] text-white hover:bg-[#b98c37] transition-colors cursor-pointer"
+              >
+                Reintentar
+              </button>
+            </div>
           )}
 
           {!cargando && !error && (

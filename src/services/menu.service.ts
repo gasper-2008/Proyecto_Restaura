@@ -1,5 +1,5 @@
 import { CONFIG } from "../config";
-import type { MenuItem, RespuestaMenu } from "../types/Menu";
+import type { MenuItem, RespuestaMenu } from "../types";
 
 const API_URL = CONFIG.API_URL + CONFIG.ENDPOINTS.MENU;
 

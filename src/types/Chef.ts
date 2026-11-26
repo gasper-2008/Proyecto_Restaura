@@ -1,3 +1,5 @@
+import type { ApiResponse } from "./Api";
+
 export interface Chef {
   id: number;
   nombre: string;
@@ -6,3 +8,4 @@ export interface Chef {
   imagen: string;
   estado: number;
 }
+export type RespuestaChefs = ApiResponse<Chef[]>;
