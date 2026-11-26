@@ -1,0 +1,56 @@
+@keyframes step-carousel {
+  0%, 40% {
+    transform: translateX(0%);
+  }
+  50%, 90% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.testimonial-track {
+  display: flex;
+  width: 100%;
+  animation: step-carousel 12s ease-in-out infinite;
+}
+
+.testimonial-track:hover {
+  animation-play-state: paused;
+}
+
+#slide-1:checked ~ .carousel-wrapper .testimonial-track {
+  animation: none;
+  transform: translateX(0%);
+}
+
+#slide-2:checked ~ .carousel-wrapper .testimonial-track {
+  animation: none;
+  transform: translateX(-100%);
+}
+
+#slide-1:checked ~ .dots-container label[for="slide-1"],
+#slide-2:checked ~ .dots-container label[for="slide-2"] {
+  background-color: #91a042;
+  transform: scale(1.25);
+}
+
+#blog-slide-1:checked ~ .blog-carousel-wrapper .blog-track {
+  transform: translateX(0%);
+}
+
+#blog-slide-2:checked ~ .blog-carousel-wrapper .blog-track {
+  transform: translateX(-100%);
+}
+
+#blog-slide-3:checked ~ .blog-carousel-wrapper .blog-track {
+  transform: translateX(-200%);
+}
+
+#blog-slide-1:checked ~ .blog-dots label[for="blog-slide-1"],
+#blog-slide-2:checked ~ .blog-dots label[for="blog-slide-2"],
+#blog-slide-3:checked ~ .blog-dots label[for="blog-slide-3"] {
+  background-color: #91a042;
+  transform: scale(1.2);
+}
